@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Worker Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="panel" style="max-width:1300px;">
+
+<h1 style="margin-bottom:2px;">👷 Worker Dashboard</h1>
+<p class="subtitle" style="margin-bottom:22px;">Welcome, {{ worker }}</p>
+
+<div style="overflow-x:auto;">
+<table>
+
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Department</th>
+<th>Complaint</th>
+<th>Priority</th>
+<th>Estimated Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td><span class="ticket-id">C-{{ "%03d"|format(complaint[0]) }}</span></td>
+<td>{{ complaint[1] }}</td>
+<td>{{ complaint[2] }}</td>
+<td style="text-align:left;max-width:220px;">{{ complaint[3] }}</td>
+
+<td>
+{% if complaint[5] == "High" %}
+<span class="badge badge-high"><span class="badge-dot pulse"></span>High</span>
+{% elif complaint[5] == "Medium" %}
+<span class="badge badge-medium"><span class="badge-dot"></span>Medium</span>
+{% else %}
+<span class="badge badge-low"><span class="badge-dot"></span>Low</span>
+{% endif %}
+</td>
+
+<td>
+{{ complaint[6] }}
+{% if complaint[10] and complaint[10] < now and complaint[7] == "Pending" %}
+<br><span style="color:var(--coral);font-size:11.5px;font-weight:700;">⚠ Overdue</span>
+{% endif %}
+</td>
+
+<td>
+{% if complaint[7] == "Pending" %}
+<span class="badge badge-pending"><span class="badge-dot pulse"></span>Pending</span>
+{% else %}
+<span class="badge badge-completed"><span class="badge-dot"></span>Completed</span>
+{% endif %}
+</td>
+
+<td>
+
+{% if complaint[7]=="Pending" %}
+<form method="POST" action="/worker_complete/{{ complaint[0] }}/{{ worker|urlencode }}" style="display:inline;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="complete-btn">✔ Complete</button></form>
+{% else %}
+<span style="color:var(--teal);font-weight:700;">Done</span>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+</div><!--tw-->
+
+{% if not complaints %}
+<div style="background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;margin-top:16px;">
+<h2 style="font-size:18px;margin-bottom:6px;">No tickets assigned yet</h2>
+<p style="color:var(--slate);font-size:14px;">New complaints in your department are assigned to you automatically and will appear here.</p>
+</div>
+{% endif %}
+
+<br>
+<a href="/worker_logout"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">🚪 Logout</button></a>
+
+</div>
+
+</body>
+</html>

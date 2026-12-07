@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Complaints</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1 style="margin-bottom:4px;">Complaint Management</h1>
+<p class="subtitle" style="margin-bottom:20px;">Live view of every ticket in the system</p>
+
+<form method="GET" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+
+    <select name="status" style="width:auto;margin-top:0;">
+        <option value="">All Status</option>
+        <option value="Pending" {% if filters.status=="Pending" %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if filters.status=="Completed" %}selected{% endif %}>Completed</option>
+    </select>
+
+    <select name="priority" style="width:auto;margin-top:0;">
+        <option value="">All Priority</option>
+        <option value="High" {% if filters.priority=="High" %}selected{% endif %}>High</option>
+        <option value="Medium" {% if filters.priority=="Medium" %}selected{% endif %}>Medium</option>
+        <option value="Low" {% if filters.priority=="Low" %}selected{% endif %}>Low</option>
+    </select>
+
+    <select name="department" style="width:auto;margin-top:0;">
+        <option value="">All Departments</option>
+        <option value="IT" {% if filters.department=="IT" %}selected{% endif %}>IT</option>
+        <option value="Finance" {% if filters.department=="Finance" %}selected{% endif %}>Finance</option>
+        <option value="HR" {% if filters.department=="HR" %}selected{% endif %}>HR</option>
+        <option value="Maintenance" {% if filters.department=="Maintenance" %}selected{% endif %}>Maintenance</option>
+    </select>
+
+    <button type="submit" style="width:160px;margin-top:0;">Apply Filters</button>
+
+</form>
+
+<input type="text" id="searchInput" placeholder="Search complaints...">
+
+<div style="overflow-x:auto;">
+<table id="complaintTable">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Complaint</th>
+    <th>Category</th>
+    <th>Priority</th>
+    <th>Confidence</th>
+    <th>Est. Time</th>
+    <th>Due</th>
+    <th>Status</th>
+    <th>Assigned To</th>
+    <th>Evidence</th>
+    <th>Rating</th>
+    <th>Action</th>
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td><span class="ticket-id {% if complaint[11] %}locked{% endif %}">C-{{ "%03d"|format(complaint[0]) }}</span></td>
+
+<td>{{ complaint[1] }}</td>
+<td>{{ complaint[2] }}</td>
+<td style="text-align:left;max-width:220px;">{{ complaint[3] }}</td>
+<td>{{ complaint[4] }}</td>
+
+<td>
+{% if complaint[5] == "High" %}
+<span class="badge badge-high"><span class="badge-dot pulse"></span>High</span>
+{% elif complaint[5] == "Medium" %}
+<span class="badge badge-medium"><span class="badge-dot"></span>Medium</span>
+{% else %}
+<span class="badge badge-low"><span class="badge-dot"></span>Low</span>
+{% endif %}
+</td>
+
+<td>{% if complaint[15] %}{{ (complaint[15] * 100) | round(1) }}%{% else %}-{% endif %}</td>
+
+<td>{{ complaint[6] }}</td>
+
+<td>
+{{ complaint[10] if complaint[10] else "-" }}
+{% if complaint[10] and complaint[10] < now and complaint[7] == "Pending" %}
+<br><span style="color:var(--coral);font-size:11.5px;font-weight:700;">⚠ Overdue</span>
+{% endif %}
+</td>
+
+<td>
+{% if complaint[7] == "Pending" %}
+<span class="badge badge-pending"><span class="badge-dot pulse"></span>Pending</span>
+{% elif complaint[7] == "Completed" %}
+<span class="badge badge-completed"><span class="badge-dot"></span>Completed</span>
+{% elif complaint[7] == "Archived" %}
+<span class="badge badge-archived"><span class="badge-dot"></span>Archived</span>
+{% endif %}
+</td>
+
+<td><b>{{ complaint[8] }}</b></td>
+
+<td>
+    {% if complaint[12] %}<a href="/{{ complaint[12] }}" target="_blank" rel="noopener">📎 View</a>{% else %}-{% endif %}
+</td>
+
+<td>
+{% if complaint[13] %}<span class="stars" style="font-size:14px;">{{ "⭐" * complaint[13] }}</span>{% else %}-{% endif %}
+</td>
+
+<td>
+
+{% if complaint[7] == "Pending" %}
+<form method="POST" action="/complete/{{ complaint[0] }}" style="display:inline;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="complete-btn">✔ Complete</button></form>
+{% elif complaint[7] == "Completed" %}
+<form method="POST" action="/archive/{{ complaint[0] }}" style="display:inline;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="archive-btn">📁 Archive</button></form>
+{% endif %}
+
+<br>
+<a href="/correct_complaint/{{ complaint[0] }}"><button class="assign-btn">✏️ Correct</button></a>
+<br>
+
+<form method="POST" action="/delete/{{ complaint[0] }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this complaint?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">Delete</button></form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+</div><!--tw-->
+
+<br>
+
+<a href="/dashboard"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">⬅ Back to Dashboard</button></a>
+<a href="/export_report"><button class="btn-success" style="width:auto;padding:12px 22px;display:inline-block;">⬇ Export CSV</button></a>
+
+</div>
+
+<script>
+const input = document.getElementById("searchInput");
+input.addEventListener("keyup", function(){
+    let filter = input.value.toLowerCase();
+    let rows = document.querySelectorAll("#complaintTable tr");
+    for(let i=1;i<rows.length;i++){
+        let text = rows[i].innerText.toLowerCase();
+        rows[i].style.display = text.includes(filter) ? "" : "none";
+    }
+});
+</script>
+
+</body>
+</html>

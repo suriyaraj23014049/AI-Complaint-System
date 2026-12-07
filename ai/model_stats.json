@@ -1,0 +1,114 @@
+{
+  "rows_trained_on": 72,
+  "evaluation_method": "Stratified K-fold cross-validation (out-of-fold predictions)",
+  "trained_at": "2026-12-07 23:21",
+  "category": {
+    "target": "category",
+    "cv_accuracy": 0.736,
+    "n_splits": 3,
+    "warning": null,
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        23,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        11,
+        3
+      ],
+      [
+        0,
+        5,
+        3,
+        10
+      ]
+    ],
+    "labels": [
+      "Finance",
+      "HR",
+      "IT",
+      "Maintenance"
+    ]
+  },
+  "priority": {
+    "target": "priority",
+    "cv_accuracy": 0.542,
+    "n_splits": 3,
+    "warning": null,
+    "confusion_matrix": [
+      [
+        11,
+        5,
+        5
+      ],
+      [
+        1,
+        14,
+        10
+      ],
+      [
+        2,
+        10,
+        14
+      ]
+    ],
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ]
+  },
+  "time": {
+    "target": "time",
+    "cv_accuracy": null,
+    "n_splits": 0,
+    "warning": "Class '12 Hours' has only 1 example(s) \u2014 too few to cross-validate time. Add more labeled examples for it below.",
+    "confusion_matrix": null,
+    "labels": [
+      "1 Hour",
+      "12 Hours",
+      "2 Hours",
+      "24 Hours",
+      "3 Hours",
+      "4 Hours",
+      "48 Hours",
+      "5 Hours",
+      "6 ",
+      "6 Hours",
+      "8 Hours"
+    ]
+  },
+  "learning_curve": {
+    "sizes": [
+      18,
+      28,
+      39,
+      50,
+      61
+    ],
+    "category": [
+      0.45,
+      0.524,
+      0.613,
+      0.622,
+      0.655
+    ],
+    "priority": [
+      0.405,
+      0.475,
+      0.48,
+      0.565,
+      0.607
+    ]
+  }
+}

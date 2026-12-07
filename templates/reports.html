@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>📊 Reports</h1>
+<p>Complaint summary — export anytime as CSV</p>
+
+<div class="stats">
+<div class="card"><h2>{{ total }}</h2><p>Total Complaints</p></div>
+<div class="card"><h2>{{ pending }}</h2><p>Pending</p></div>
+<div class="card"><h2>{{ completed }}</h2><p>Completed</p></div>
+</div>
+
+<div class="stats">
+<div class="card"><h2>{{ high }}</h2><p>High Priority</p></div>
+<div class="card"><h2>{{ medium }}</h2><p>Medium Priority</p></div>
+<div class="card"><h2>{{ low }}</h2><p>Low Priority</p></div>
+</div>
+
+<a href="/export_report"><button class="menu" style="color:var(--teal);border-color:var(--teal-soft);">⬇ Download CSV Report</button></a>
+<a href="/dashboard"><button class="menu">⬅ Back to Dashboard</button></a>
+
+</div>
+
+</body>
+</html>

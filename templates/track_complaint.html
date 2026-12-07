@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Complaint</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔍 Track Complaint</h1>
+<p class="subtitle">Enter your tracking ID (e.g. C-007)</p>
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Tracking ID</label>
+    <input type="text" name="tracking_id" placeholder="C-007" required>
+    <button type="submit">Track</button>
+</form>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+{% if complaint %}
+
+<div style="background:var(--paper);padding:20px;border-radius:14px;margin-top:20px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span class="ticket-id">C-{{ "%03d"|format(complaint[0]) }}</span>
+        {% if complaint[7] == "Pending" %}
+            <span class="badge badge-pending"><span class="badge-dot pulse"></span>Pending</span>
+        {% elif complaint[7] == "Completed" %}
+            <span class="badge badge-completed"><span class="badge-dot"></span>Completed</span>
+        {% else %}
+            <span class="badge badge-archived"><span class="badge-dot"></span>Archived</span>
+        {% endif %}
+    </div>
+
+    <p style="margin-top:6px;"><b>Category:</b> {{ complaint[4] }}</p>
+    <p style="margin-top:6px;"><b>Priority:</b> {{ complaint[5] }}</p>
+    <p style="margin-top:6px;"><b>Assigned To:</b> {{ complaint[8] }}</p>
+    <p style="margin-top:6px;"><b>Submitted:</b> {{ complaint[9] }}</p>
+    <p style="margin-top:6px;"><b>Expected By:</b> {{ complaint[10] }}</p>
+
+    {% if complaint[7] == "Completed" and not complaint[13] %}
+    <br>
+    <a href="/feedback/{{ complaint[0] }}"><button>⭐ Leave Feedback</button></a>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+<br>
+<a href="/user"><button class="btn-ghost">⬅ Back</button></a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+Complaint,Category,Priority,Estimated_Time
+Printer not working,IT,Medium,2 Hours
+Computer not starting,IT,High,3 Hours
+Internet is slow,IT,Low,1 Hour
+Server is down,IT,High,1 Hour
+Email not working,IT,Medium,2 Hours
+Software installation required,IT,Low,2 Hours
+Laptop battery issue,IT,Medium,3 Hours
+Office AC not cooling,Maintenance,Medium,5 Hours
+Light not working,Maintenance,Low,2 Hours
+Water leakage,Maintenance,High,6 Hours
+Broken chair,Maintenance,Low,4 Hours
+Lift not working,Maintenance,High,8 Hours
+Salary not credited,Finance,High,24 Hours
+Incorrect salary calculation,Finance,High,12 Hours
+Travel reimbursement pending,Finance,Medium,24 Hours
+Invoice payment delayed,Finance,Medium,48 Hours
+Recruitment request,HR,Low,48 Hours
+Leave request pending,HR,Low,24 Hours
+Employee ID card issue,HR,Low,6 Hours
+Payroll issue,HR,High,24 Hours
+Recommendation,HR,Low,2 Hours
+Recommendation letter,HR,Low,2 Hours
+Experience certificate,HR,Low,2 Hours
+Bonafide certificate,HR,Low,2 Hours
+Leave approval,HR,Medium,2 Hours
+Leave application,HR,Medium,2 Hours
+Promotion request,HR,Medium,24 Hours
+Transfer request,HR,Medium,24 Hours
+Resignation request,HR,Low,24 Hours
+Employee verification,HR,Low,6 Hours
+Joining letter request,HR,Low,6 Hours
+HR enquiry,HR,Low,2 Hours
+water leak,Maintenance,High,5 Hours
+The printer is jammed and not working,IT,Medium,4 Hours
+water leakage,Maintenance,High,6 
+Wifi keeps disconnecting in my cabin,IT,Medium,2 Hours
+Cannot login to my system account,IT,High,2 Hours
+Projector not connecting to laptop,IT,Low,2 Hours
+VPN is not working from home,IT,Medium,3 Hours
+Ceiling fan making loud noise,Maintenance,Low,2 Hours
+Washroom tap leaking continuously,Maintenance,Medium,6 Hours
+Power fluctuation in the server room,Maintenance,High,3 Hours
+Window glass broken in meeting room,Maintenance,Medium,5 Hours
+Bonus amount missing from salary slip,Finance,High,24 Hours
+Expense claim not approved yet,Finance,Medium,24 Hours
+Vendor payment pending for two weeks,Finance,Medium,48 Hours
+Tax deduction shown incorrectly,Finance,High,24 Hours
+Need a relieving letter urgently,HR,Medium,24 Hours
+Harassment complaint against a colleague,HR,High,6 Hours
+Request to change shift timing,HR,Low,24 Hours
+Medical leave balance is incorrect,HR,Medium,24 Hours
+Urgent: entire office network is down and nobody can work,IT,High,1 Hour
+All staff unable to access email since morning,IT,High,2 Hours
+Fire alarm system not working on second floor,Maintenance,High,3 Hours
+Electric sparks coming from switch board urgently,Maintenance,High,2 Hours
+Salary not credited for entire department this month,Finance,High,24 Hours
+Urgent complaint of workplace harassment by manager,HR,High,6 Hours
+Gas smell near the pantry area urgent attention needed,Maintenance,High,1 Hour
+Keyboard keys are sticking and slow to type,IT,Medium,3 Hours
+Printer in accounts room printing faded pages,IT,Medium,3 Hours
+Air conditioner in conference room not cooling properly,Maintenance,Medium,8 Hours
+Water cooler on first floor not working,Maintenance,Medium,8 Hours
+Reimbursement for last month travel still pending,Finance,Medium,24 Hours
+Overtime hours not added correctly in payslip,Finance,Medium,24 Hours
+Leave balance not updated after approval,HR,Medium,24 Hours
+Request new mouse pad whenever possible,IT,Low,8 Hours
+Please install a desktop wallpaper update when free,IT,Low,8 Hours
+Notice board in corridor needs cleaning sometime,Maintenance,Low,8 Hours
+Minor paint peeling on cabin wall whenever possible,Maintenance,Low,8 Hours
+Request copy of last year tax statement for records,Finance,Low,48 Hours
+Request to update my emergency contact details,HR,Low,24 Hours
+Suggestion to organize a team outing next month,HR,Low,48 Hours

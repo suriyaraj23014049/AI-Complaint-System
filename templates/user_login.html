@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>User Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>User Login</h1>
+<p class="subtitle">Log in to see the complaints you've filed</p>
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Email</label>
+<input type="email" name="email" placeholder="you@example.com" value="{{ email }}" required>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<p class="footnote">New here? <a href="/register">Create an account</a> · <a href="/user" style="color:var(--slate);">← Back to User Portal</a></p>
+
+</div>
+
+</body>
+</html>

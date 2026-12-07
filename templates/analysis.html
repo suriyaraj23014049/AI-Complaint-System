@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard" style="width:760px;">
+
+<h1>🤖 AI Analysis</h1>
+<p>Complaint patterns detected by the model</p>
+
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;">
+    <div style="flex:1;min-width:280px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;">
+        <canvas id="priorityChart"></canvas>
+    </div>
+    <div style="flex:1;min-width:280px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;">
+        <canvas id="deptChart"></canvas>
+    </div>
+</div>
+
+<div class="card" style="margin-top:24px;text-align:center;">
+    <h2>{{ avg_rating }} / 5 ⭐</h2>
+    <p>Average Feedback Rating</p>
+</div>
+
+<a href="/dashboard"><button class="menu">⬅ Back to Dashboard</button></a>
+
+</div>
+
+<script>
+Chart.defaults.font.family = "'Inter', sans-serif";
+
+new Chart(document.getElementById('priorityChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['High', 'Medium', 'Low'],
+        datasets: [{
+            data: [{{ high }}, {{ medium }}, {{ low }}],
+            backgroundColor: ['#E5484D', '#F5A524', '#12B76A'],
+            borderWidth: 0
+        }]
+    },
+    options: { plugins: { title: { display: true, text: 'Priority Breakdown' }, legend: { position: 'bottom' } } }
+});
+
+new Chart(document.getElementById('deptChart'), {
+    type: 'bar',
+    data: {
+        labels: ['IT', 'Maintenance', 'Finance', 'HR'],
+        datasets: [{
+            label: 'Complaints',
+            data: [{{ it }}, {{ maintenance }}, {{ finance }}, {{ hr }}],
+            backgroundColor: '#2454FF',
+            borderRadius: 6
+        }]
+    },
+    options: { plugins: { title: { display: true, text: 'Department Breakdown' }, legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+
+</body>
+</html>

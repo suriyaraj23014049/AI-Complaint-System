@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.secret_key
+notifications.log
+company_backup_*.db
+static/uploads/*
+!static/uploads/.gitkeep
+__pycache__/

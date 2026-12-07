@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Administrator Login</h1>
+<p class="subtitle">AI Complaint Prioritization System</p>
+
+<form action="/admin_login" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Username</label>
+<input type="text" name="username" placeholder="Enter Username" required>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<p class="footnote"><a href="/" style="color:var(--slate);">← Back to role selection</a></p>
+
+</div>
+
+</body>
+</html>

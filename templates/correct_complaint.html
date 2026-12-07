@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correct Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✏️ Correct AI Prediction</h1>
+<p class="subtitle">Ticket <span class="ticket-id">C-{{ "%03d"|format(complaint[0]) }}</span> — saving a correction retrains the model automatically</p>
+
+<div style="background:var(--paper);padding:14px 16px;border-radius:10px;margin-bottom:10px;font-size:14px;">
+"{{ complaint[3] }}"
+</div>
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Category</label>
+<select name="category" required>
+<option {% if complaint[4]=="IT" %}selected{% endif %}>IT</option>
+<option {% if complaint[4]=="Maintenance" %}selected{% endif %}>Maintenance</option>
+<option {% if complaint[4]=="Finance" %}selected{% endif %}>Finance</option>
+<option {% if complaint[4]=="HR" %}selected{% endif %}>HR</option>
+</select>
+
+<label>Priority</label>
+<select name="priority" required>
+<option {% if complaint[5]=="High" %}selected{% endif %}>High</option>
+<option {% if complaint[5]=="Medium" %}selected{% endif %}>Medium</option>
+<option {% if complaint[5]=="Low" %}selected{% endif %}>Low</option>
+</select>
+
+<label>Estimated Time</label>
+<input type="text" name="estimated_time" value="{{ complaint[6] }}" required>
+
+<button type="submit">Save &amp; Retrain</button>
+
+</form>
+
+<a href="/view_complaints"><button class="btn-ghost">⬅ Cancel</button></a>
+
+</div>
+
+</body>
+</html>

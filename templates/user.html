@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>User Portal</h1>
+    <p class="subtitle">Submit or check on a complaint</p>
+
+    <div class="role-grid">
+
+        <a href="/complaint" class="role-card">
+            <div class="role-icon">📝</div>
+            <div class="role-text"><strong>Submit Complaint</strong><span>AI will triage it instantly</span></div>
+        </a>
+
+        <a href="/track_complaint" class="role-card">
+            <div class="role-icon">🔍</div>
+            <div class="role-text"><strong>Track Complaint</strong><span>Check status with your ticket ID</span></div>
+        </a>
+
+        <a href="/my_complaints" class="role-card">
+            <div class="role-icon">📄</div>
+            <div class="role-text"><strong>My Complaints</strong><span>{% if public_user_name %}Signed in as {{ public_user_name }}{% else %}Log in to see all complaints you've filed{% endif %}</span></div>
+        </a>
+
+        {% if not public_user_name %}
+        <a href="/register" class="role-card">
+            <div class="role-icon">✍️</div>
+            <div class="role-text"><strong>Create an Account</strong><span>Register to keep track of your complaints</span></div>
+        </a>
+        {% endif %}
+
+    </div>
+
+    <br>
+    {% if public_user_name %}
+    <a href="/user_logout"><button class="btn-ghost">🚪 Log out ({{ public_user_name }})</button></a>
+    {% else %}
+    <a href="/user_login"><button class="btn-outline">🔐 Log In</button></a>
+    {% endif %}
+    <a href="/"><button class="btn-ghost">⬅ Back</button></a>
+
+</div>
+
+</body>
+</html>

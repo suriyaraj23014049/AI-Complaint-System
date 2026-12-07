@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Complaints</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="panel" style="max-width:1100px;">
+
+    <h1>{{ username }}'s Complaints</h1>
+
+    <div style="overflow-x:auto;">
+<table>
+
+        <tr>
+            <th>Complaint No</th>
+            <th>Complaint</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Estimated Time</th>
+            <th>Action</th>
+        </tr>
+
+        {% for complaint in complaints %}
+
+<tr>
+
+    <td><span class="ticket-id">C-{{ "%03d"|format(complaint[0]) }}</span></td>
+
+    <td style="text-align:left;max-width:260px;">{{ complaint[3] }}</td>
+
+    <td>{{ complaint[5] }}</td>
+
+    <td>
+        {% if complaint[7] == "Pending" %}
+            <span class="badge badge-pending"><span class="badge-dot pulse"></span>Pending</span>
+        {% elif complaint[7] == "Completed" %}
+            <span class="badge badge-completed"><span class="badge-dot"></span>Completed</span>
+        {% else %}
+            <span class="badge badge-archived"><span class="badge-dot"></span>{{ complaint[7] }}</span>
+        {% endif %}
+    </td>
+
+    <td>{{ complaint[6] }}</td>
+
+    <td>
+        <form method="POST" action="/my_complaints/delete/{{ complaint[0] }}" style="display:inline;" onsubmit="return confirm('Delete this complaint?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">Delete</button></form>
+    </td>
+
+</tr>
+
+{% endfor %}
+    </table>
+</div><!--tw-->
+
+    {% if not complaints %}
+    <p class="footnote">You haven't submitted any complaints while logged in yet.
+    Complaints filed before you registered, or filed anonymously, can still be followed with their tracking ID.</p>
+    {% endif %}
+
+    <br>
+    <a href="/user"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">⬅ Back</button></a>
+    <a href="/complaint"><button style="width:auto;padding:12px 22px;display:inline-block;">➕ New Complaint</button></a>
+    <a href="/user_logout"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">🚪 Logout</button></a>
+
+</div>
+
+</body>
+</html>

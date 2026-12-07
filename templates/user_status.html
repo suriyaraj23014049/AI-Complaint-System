@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Complaint Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Complaint Status</h1>
+    <p class="subtitle">Enter your name to view your complaints</p>
+
+    <form action="/user_complaints" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter Your Name" required>
+        <button type="submit">View Complaints</button>
+    </form>
+
+    <br>
+    <a href="/user"><button class="btn-ghost">⬅ Back</button></a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+{% macro pct(v) %}{% if v is not none %}{{ (v * 100) | round(1) }}%{% else %}n/a{% endif %}{% endmacro %}
+
+<div class="panel" style="max-width:1200px;">
+
+<h1 style="margin-bottom:4px;">🧠 AI Lab</h1>
+<p class="subtitle" style="margin-bottom:20px;">Train, evaluate, and prove the model is improving</p>
+
+<form action="/ai_lab/retrain" method="POST" style="margin-bottom:28px;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn-success" style="width:auto;padding:13px 26px;margin-top:0;">🔁 Retrain Model</button>
+</form>
+
+<!-- ================= LEARNING PROOF ================= -->
+
+<h2 style="font-size:20px;margin-bottom:12px;">📈 Learning Proof</h2>
+
+{% if summary.versions == 0 %}
+
+<div style="background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;margin-bottom:28px;">
+    <p style="color:var(--slate);font-size:14px;">No model versions recorded yet. Click <b>Retrain Model</b> to create version 1 — then add data or corrections and retrain again to see the trend.</p>
+</div>
+
+{% else %}
+
+<div class="stats" style="margin:10px 0 20px;">
+    <div class="card"><h2>{{ summary.versions }}</h2><p>Model Versions</p></div>
+    <div class="card"><h2>{{ summary.corrections }}</h2><p>Corrections Learned</p></div>
+    <div class="card"><h2>{{ summary.latest_category }}</h2><p>Latest Category Accuracy</p></div>
+    <div class="card"><h2>{{ summary.category_change }}</h2><p>Category Change Since v1</p></div>
+    <div class="card"><h2>{{ summary.priority_change }}</h2><p>Priority Change Since v1</p></div>
+</div>
+
+<div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;">
+    <div style="flex:1;min-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;">
+        <canvas id="versionChart"></canvas>
+    </div>
+
+    {% if stats and stats.learning_curve and stats.learning_curve.sizes %}
+    <div style="flex:1;min-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;">
+        <canvas id="curveChart"></canvas>
+    </div>
+    {% endif %}
+</div>
+
+<p class="footnote" style="text-align:left;margin-bottom:20px;">
+Left: cross-validated accuracy of every retrain (each version is tested on data it was not trained on).
+Right: accuracy as the training set grows, averaged over 25 random train/test splits.
+With a small dataset, expect some noise between versions — the long-run trend is what matters.
+</p>
+
+<h3 style="font-size:16px;margin-bottom:8px;">Model Version History</h3>
+
+<div style="overflow-x:auto;">
+<table>
+<tr>
+    <th>Version</th><th>Date</th><th>Triggered By</th><th>Training Rows</th>
+    <th>Category</th><th>Priority</th><th>Time</th>
+</tr>
+{% for h in history|reverse %}
+<tr>
+    <td><span class="ticket-id">v{{ h.version }}</span></td>
+    <td>{{ h.timestamp }}</td>
+    <td>{{ h.trigger }}</td>
+    <td>{{ h.rows }}</td>
+    <td>{{ pct(h.category_accuracy) }}</td>
+    <td>{{ pct(h.priority_accuracy) }}</td>
+    <td>{{ pct(h.time_accuracy) }}</td>
+</tr>
+{% endfor %}
+</table>
+</div><!--tw-->
+
+<div style="height:28px;"></div>
+
+{% endif %}
+
+<!-- ================= CURRENT MODEL QUALITY ================= -->
+
+<h2 style="font-size:20px;margin-bottom:6px;">🎯 Current Model Quality</h2>
+
+{% if stats and stats.category %}
+
+<p class="footnote" style="text-align:left;margin-bottom:12px;">
+{{ stats.evaluation_method }} · {{ stats.rows_trained_on }} training rows · last trained {{ stats.trained_at }}
+</p>
+
+<div style="display:grid;gap:16px;margin-bottom:28px;">
+
+{% for key, title in [('category','Category Model'), ('priority','Priority Model'), ('time','Estimated Time Model')] %}
+{% set r = stats[key] %}
+
+<div class="card" style="min-width:0;text-align:left;">
+
+<h2 style="font-size:16px;text-transform:none;letter-spacing:0;">{{ title }}</h2>
+
+{% if r.cv_accuracy is not none %}
+
+<p style="font-size:30px;font-weight:700;color:var(--brand);margin:8px 0 2px;text-transform:none;letter-spacing:0;">{{ (r.cv_accuracy * 100) | round(1) }}%</p>
+<p style="font-size:12.5px;color:var(--slate);margin-bottom:12px;text-transform:none;letter-spacing:0;font-weight:400;">Cross-validated accuracy · {{ r.n_splits }}-fold</p>
+
+{% if r.warning %}
+<p style="color:var(--coral);font-size:12.5px;margin-bottom:10px;text-transform:none;letter-spacing:0;">⚠ {{ r.warning }}</p>
+{% endif %}
+
+<table style="margin-top:6px;">
+<tr><th>Actual \ Predicted</th>{% for l in r.labels %}<th>{{ l }}</th>{% endfor %}</tr>
+{% for row in r.confusion_matrix %}
+<tr><th>{{ r.labels[loop.index0] }}</th>{% for val in row %}<td>{{ val }}</td>{% endfor %}</tr>
+{% endfor %}
+</table>
+
+{% else %}
+<div class="alert-error" style="text-align:left;">{{ r.warning }}</div>
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+
+{% else %}
+<div class="alert-error" style="margin-bottom:24px;">No cross-validated results yet — click Retrain Model above.</div>
+{% endif %}
+
+<!-- ================= TRAINING DATA ================= -->
+
+<h2 style="font-size:20px;margin-bottom:12px;">➕ Add Training Example</h2>
+
+<form action="/ai_lab/add" method="POST" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:30px;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<div style="flex:2;min-width:220px;">
+<label>Complaint Text</label>
+<input type="text" name="complaint" placeholder="e.g. Air conditioner leaking water" required>
+</div>
+
+<div style="flex:1;min-width:130px;">
+<label>Category</label>
+<select name="category" required>
+<option>IT</option><option>Maintenance</option><option>Finance</option><option>HR</option>
+</select>
+</div>
+
+<div style="flex:1;min-width:130px;">
+<label>Priority</label>
+<select name="priority" required>
+<option>High</option><option>Medium</option><option>Low</option>
+</select>
+</div>
+
+<div style="flex:1;min-width:130px;">
+<label>Estimated Time</label>
+<input type="text" name="estimated_time" placeholder="e.g. 4 Hours" required>
+</div>
+
+<button type="submit" style="width:auto;padding:12px 22px;">➕ Add</button>
+
+</form>
+
+<h2 style="font-size:20px;margin-bottom:12px;">Training Dataset ({{ rows|length }} rows)</h2>
+
+<div style="overflow-x:auto;">
+<table>
+<tr><th>#</th><th>Complaint</th><th>Category</th><th>Priority</th><th>Est. Time</th><th>Action</th></tr>
+{% for row in rows %}
+<tr>
+<td>{{ row.Index }}</td>
+<td style="text-align:left;max-width:300px;">{{ row.Complaint }}</td>
+<td>{{ row.Category }}</td>
+<td>{{ row.Priority }}</td>
+<td>{{ row.Estimated_Time }}</td>
+<td>
+<form method="POST" action="/ai_lab/delete/{{ row.Index }}" style="display:inline;" onsubmit="return confirm('Remove this training example?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">Remove</button></form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div><!--tw-->
+
+<br>
+<a href="/dashboard"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">⬅ Back to Dashboard</button></a>
+
+</div>
+
+<script>
+const chart = {{ chart|tojson }};
+
+function lineOptions(title, xTitle) {
+    return {
+        responsive: true,
+        plugins: { title: { display: true, text: title } },
+        scales: {
+            y: { min: 0, max: 100, title: { display: true, text: 'Accuracy (%)' } },
+            x: { title: { display: true, text: xTitle } }
+        }
+    };
+}
+
+const vCanvas = document.getElementById('versionChart');
+if (vCanvas && chart.versions.length) {
+    new Chart(vCanvas, {
+        type: 'line',
+        data: {
+            labels: chart.versions,
+            datasets: [
+                { label: 'Category', data: chart.category, borderColor: '#2454FF', backgroundColor: '#2454FF', tension: 0.25, spanGaps: true },
+                { label: 'Priority', data: chart.priority, borderColor: '#12B76A', backgroundColor: '#12B76A', tension: 0.25, spanGaps: true }
+            ]
+        },
+        options: lineOptions('Cross-validated accuracy per model version', 'Model version')
+    });
+}
+
+const cCanvas = document.getElementById('curveChart');
+if (cCanvas && chart.curve_sizes.length) {
+    new Chart(cCanvas, {
+        type: 'line',
+        data: {
+            labels: chart.curve_sizes,
+            datasets: [
+                { label: 'Category', data: chart.curve_category, borderColor: '#2454FF', backgroundColor: '#2454FF', tension: 0.25 },
+                { label: 'Priority', data: chart.curve_priority, borderColor: '#12B76A', backgroundColor: '#12B76A', tension: 0.25 }
+            ]
+        },
+        options: lineOptions('Learning curve: accuracy vs. training examples', 'Training examples')
+    });
+}
+</script>
+
+</body>
+</html>

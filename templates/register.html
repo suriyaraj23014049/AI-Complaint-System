@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Create Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Create an Account</h1>
+<p class="subtitle">Register to follow all of your complaints in one place</p>
+
+<form action="/register" method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label>Full Name</label>
+<input type="text" name="full_name" placeholder="Enter your full name" value="{{ form.full_name }}" required>
+
+<label>Email</label>
+<input type="email" name="email" placeholder="you@example.com" value="{{ form.email }}" required>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="At least 6 characters" minlength="6" required>
+
+<label>Confirm Password</label>
+<input type="password" name="confirm_password" placeholder="Repeat password" minlength="6" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<p class="footnote">Already registered? <a href="/user_login">Log in</a> · <a href="/user" style="color:var(--slate);">← Back to User Portal</a></p>
+
+</div>
+
+</body>
+</html>

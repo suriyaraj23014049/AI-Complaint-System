@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systemic Issue Radar</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="panel" style="max-width:1100px;">
+
+<h1 style="margin-bottom:4px;">🛰️ Systemic Issue Radar</h1>
+<p class="subtitle" style="margin-bottom:20px;">Finds separate complaints that are really one underlying problem reported by several people</p>
+
+{% if escalated is not none %}
+<div class="alert-error" style="background:var(--teal-soft);color:#0E9C5A;border-color:rgba(18,183,106,.3);margin-bottom:18px;">
+{% if escalated > 0 %}
+{{ escalated }} pending ticket(s) escalated to High priority and their handlers notified.
+{% else %}
+Scan complete — nothing new to escalate.
+{% endif %}
+</div>
+{% endif %}
+
+<form action="/hotspots/scan" method="POST" style="margin-bottom:22px;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" style="width:auto;padding:12px 22px;margin-top:0;">🔄 Scan &amp; Escalate Now</button>
+</form>
+
+{% if not found %}
+
+<div style="background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:40px;text-align:center;">
+<h2 style="font-size:18px;margin-bottom:6px;">No systemic issues detected</h2>
+<p style="color:var(--slate);font-size:14px;">A hotspot appears when 3 or more different people report a similar problem in the same category within 7 days.</p>
+</div>
+
+{% endif %}
+
+{% for h in found %}
+
+<div style="display:flex;gap:22px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;">
+
+    <div style="flex:0 0 160px;text-align:center;">
+        {{ h.svg|safe }}
+        <p style="font-size:11px;color:var(--slate);">Similarity network</p>
+    </div>
+
+    <div style="flex:1;min-width:280px;">
+
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge {% if h.severity == 'Critical' %}badge-high{% else %}badge-medium{% endif %}">
+                <span class="badge-dot pulse"></span>{{ h.severity }}
+            </span>
+            <span class="badge badge-archived">{{ h.category }}</span>
+            <span style="font-size:12.5px;color:var(--slate);">
+                {{ h.people }} different people · {{ h.count }} complaints · {{ h.first_seen }} → {{ h.last_seen }}
+            </span>
+        </div>
+
+        <h2 style="font-size:17px;margin-bottom:4px;">“{{ h.representative }}”</h2>
+        <p style="font-size:12.5px;color:var(--slate);margin-bottom:10px;">
+            Average similarity inside this cluster: {{ (h.cohesion * 100) | round(0) | int }}%
+        </p>
+
+        {% for t in h.tickets %}
+        <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;">
+            <span class="ticket-id">C-{{ "%03d"|format(t.id) }}</span>
+            <span style="flex:1;">{{ t.complaint }}</span>
+            <span style="color:var(--slate);font-size:12px;">{{ t.assigned_to }}</span>
+
+            {% if t.priority == "High" %}
+            <span class="badge badge-high"><span class="badge-dot"></span>High</span>
+            {% elif t.priority == "Medium" %}
+            <span class="badge badge-medium"><span class="badge-dot"></span>Medium</span>
+            {% else %}
+            <span class="badge badge-low"><span class="badge-dot"></span>Low</span>
+            {% endif %}
+
+            {% if t.status == "Pending" %}
+            <span class="badge badge-pending"><span class="badge-dot"></span>Pending</span>
+            {% else %}
+            <span class="badge badge-completed"><span class="badge-dot"></span>{{ t.status }}</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endfor %}
+
+<br>
+<a href="/dashboard"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">⬅ Back to Dashboard</button></a>
+
+</div>
+
+</body>
+</html>

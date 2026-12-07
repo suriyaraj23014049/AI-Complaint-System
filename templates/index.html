@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Complaint Prioritization System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Complaint Prioritization System</h1>
+
+    <p class="subtitle">Submit your complaint and let AI prioritize it.</p>
+
+    <form>
+
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name">
+
+        <label>Department</label>
+
+        <select>
+            <option>IT</option>
+            <option>Finance</option>
+            <option>HR</option>
+            <option>Maintenance</option>
+        </select>
+
+        <label>Complaint</label>
+
+        <textarea rows="5" placeholder="Describe your complaint..."></textarea>
+
+        <button type="submit">
+            Submit Complaint
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

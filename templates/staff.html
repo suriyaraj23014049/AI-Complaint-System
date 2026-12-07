@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="panel" style="max-width:1000px;">
+
+<h1 style="margin-bottom:4px;">👨‍💼 Employee Management</h1>
+<p class="subtitle" style="margin-bottom:22px;">Add or remove employees (workers) and set their passwords. They log in on the Worker page; the AI assigns tickets to them by department.</p>
+
+<form action="/add_staff" method="POST" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<div style="flex:1;min-width:160px;">
+<label>Name</label>
+<input type="text" name="name" placeholder="Employee Name" required>
+</div>
+
+<div style="flex:1;min-width:140px;">
+<label>Department</label>
+<select name="department" required>
+<option>IT</option>
+<option>Maintenance</option>
+<option>Finance</option>
+<option>HR</option>
+</select>
+</div>
+
+<div style="flex:1;min-width:140px;">
+<label>Username</label>
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div style="flex:1;min-width:140px;">
+<label>Password</label>
+<input type="password" name="password" placeholder="Min 6 characters" minlength="6" required>
+</div>
+
+<button type="submit" style="width:auto;padding:12px 22px;">➕ Add</button>
+
+</form>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+<div class="alert-error" style="background:var(--teal-soft);color:#0E9C5A;border-color:rgba(18,183,106,.3);">{{ success }}</div>
+{% endif %}
+
+<div style="overflow-x:auto;">
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Username</th>
+    <th>Reset Password</th>
+    <th>Action</th>
+</tr>
+
+{% for staff in staffs %}
+
+<tr>
+    <td>{{ staff[0] }}</td>
+    <td>{{ staff[1] }}</td>
+    <td>{{ staff[2] }}</td>
+    <td>{{ staff[3] }}</td>
+    <td>
+        <form method="POST" action="/staff/reset_password/{{ staff[0] }}" style="display:flex;gap:6px;align-items:center;justify-content:center;"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="password" name="password" placeholder="New password" minlength="6" required style="width:150px;margin-top:0;padding:8px 10px;"><button class="assign-btn" style="margin-top:0;">Set</button></form>
+    </td>
+    <td>
+        <form method="POST" action="/delete_staff/{{ staff[0] }}" style="display:inline;" onsubmit="return confirm('Remove this employee? They will no longer be able to log in.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">Remove</button></form>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+</div><!--tw-->
+
+<br>
+<a href="/dashboard"><button class="btn-ghost" style="width:auto;padding:12px 22px;display:inline-block;">⬅ Back</button></a>
+
+</div>
+
+</body>
+</html>

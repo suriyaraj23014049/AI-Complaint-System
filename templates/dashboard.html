@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>AI Complaint Prioritization System</h1>
+    <p>Welcome {{ admin_user }} · {{ role }}</p>
+
+    {% if default_pw %}
+    <div class="alert-error" style="text-align:left;margin:-10px 0 10px;">
+        ⚠ You are still using the default demo password. Please <a href="/change_password" style="color:inherit;text-decoration:underline;">change it</a> before the site goes public.
+    </div>
+    {% endif %}
+
+    <div class="stats">
+        <div class="card"><h2>{{ total }}</h2><p>Total Complaints</p></div>
+        <div class="card"><h2>{{ pending }}</h2><p>Pending</p></div>
+        <div class="card"><h2>{{ high }}</h2><p>High Priority</p></div>
+        <div class="card"><h2>{{ completed }}</h2><p>Completed</p></div>
+    </div>
+
+    <a href="/view_complaints"><button class="menu">📄 View Complaints</button></a>
+    <a href="/hotspots">
+        <button class="menu">🛰️ Systemic Issue Radar
+            {% if active_hotspots %}
+            <span class="badge badge-high" style="margin-left:auto;"><span class="badge-dot pulse"></span>{{ active_hotspots }} active</span>
+            {% endif %}
+        </button>
+    </a>
+
+    {% if role == "Admin" %}
+    <a href="/staff"><button class="menu">👨‍💼 Employee Management</button></a>
+    {% endif %}
+    {% if role == "Admin" %}
+    <a href="/ai_lab"><button class="menu">🧠 AI Lab</button></a>
+    {% endif %}
+
+    <a href="/analysis"><button class="menu">🤖 AI Analysis</button></a>
+    <a href="/reports"><button class="menu">📊 Reports</button></a>
+    <a href="/impact"><button class="menu">🌍 Social Impact</button></a>
+    <a href="/change_password"><button class="menu">🔑 Change Password</button></a>
+    <a href="/logout"><button class="logout">🚪 Logout</button></a>
+
+</div>
+
+</body>
+</html>

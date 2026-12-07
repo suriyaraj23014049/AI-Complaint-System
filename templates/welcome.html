@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Complaint Prioritization System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Complaint Prioritization System</h1>
+        <p class="subtitle">Select your role to continue</p>
+
+        <div class="role-grid">
+
+            <a href="/user" class="role-card">
+                <div class="role-icon">👤</div>
+                <div class="role-text"><strong>User</strong><span>Submit and track complaints</span></div>
+            </a>
+
+            <a href="/worker_login" class="role-card">
+                <div class="role-icon">👷</div>
+                <div class="role-text"><strong>Worker</strong><span>Resolve tickets assigned to you</span></div>
+            </a>
+
+            <a href="/login" class="role-card">
+                <div class="role-icon">🧑‍💼</div>
+                <div class="role-text"><strong>Administrator</strong><span>Monitor and manage the system</span></div>
+            </a>
+
+            <a href="/impact" class="role-card">
+                <div class="role-icon">🌍</div>
+                <div class="role-text"><strong>Social Impact</strong><span>SDG alignment of this system</span></div>
+            </a>
+
+        </div>
+
+        <p class="footnote">Powered by AI-driven triage &amp; workload-balanced assignment</p>
+
+    </div>
+
+</body>
+</html>

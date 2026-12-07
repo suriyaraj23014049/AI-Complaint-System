@@ -1,0 +1,105 @@
+.dashboard{
+    width:720px;
+    max-width:100%;
+    background:var(--surface);
+    padding:40px;
+    border-radius:var(--radius-lg);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-lg);
+    text-align:left;
+}
+
+.dashboard h1{ font-size:24px; }
+.dashboard > p{ color:var(--slate); font-size:14px; margin-top:2px; margin-bottom:26px; }
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    margin:22px 0 30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    flex:1;
+    min-width:140px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:3px;
+    background:var(--brand);
+}
+
+.card:nth-child(2)::before{ background:var(--amber); }
+.card:nth-child(3)::before{ background:var(--coral); }
+.card:nth-child(4)::before{ background:var(--teal); }
+
+.card h2{
+    color:var(--ink);
+    margin:0;
+    font-size:30px;
+    font-weight:700;
+}
+
+.card p{
+    margin-top:6px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:.03em;
+}
+
+.menu{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 18px;
+    margin-top:10px;
+    font-size:14.5px;
+    font-weight:600;
+    background:var(--surface);
+    color:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:var(--radius-sm);
+    cursor:pointer;
+    text-align:left;
+    justify-content:flex-start;
+    box-shadow:none;
+    transition:border-color .15s ease, background .15s ease, transform .12s ease;
+}
+
+.menu:hover{
+    border-color:var(--brand);
+    background:var(--brand-soft);
+    color:var(--brand-ink);
+    transform:translateX(2px);
+}
+
+.logout{
+    width:100%;
+    padding:14px;
+    margin-top:22px;
+    background:transparent;
+    color:var(--coral);
+    border:1.5px solid var(--coral-soft);
+    border-radius:var(--radius-sm);
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:none;
+}
+
+.logout:hover{ background:var(--coral-soft); }
+
+a{ text-decoration:none; }

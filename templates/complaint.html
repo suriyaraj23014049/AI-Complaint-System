@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit Complaint</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Submit a Complaint</h1>
+<p class="subtitle">AI will classify, prioritize, and assign it automatically</p>
+
+{% if public_user_name %}
+<p class="footnote" style="text-align:left;margin:-14px 0 6px;">Logged in as <b>{{ public_user_name }}</b> — this complaint will appear in <a href="/my_complaints">My Complaints</a>. Anonymous complaints are never linked to your account, so keep their tracking ID.</p>
+{% else %}
+<p class="footnote" style="text-align:left;margin:-14px 0 6px;"><a href="/user_login?next=/complaint">Log in</a> or <a href="/register">register</a> to see all your complaints in one place (optional).</p>
+{% endif %}
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<form action="/submit_complaint" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+<label style="display:flex;align-items:center;gap:8px;font-weight:600;">
+    <input type="checkbox" name="anonymous" id="anonymous" {% if form.get("anonymous") == "on" %}checked{% endif %}>
+    Submit anonymously
+</label>
+
+<div id="nameField">
+    <label>Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required value="{{ form.get('name') or public_user_name or '' }}">
+</div>
+
+<label>Department</label>
+<select name="department">
+{% for d in ["IT", "Finance", "HR", "Maintenance"] %}
+<option {% if form.get("department") == d %}selected{% endif %}>{{ d }}</option>
+{% endfor %}
+</select>
+
+<label>Complaint</label>
+<textarea name="complaint" rows="5" placeholder="Describe your complaint..." required>{{ form.get("complaint", "") }}</textarea>
+
+<label>Attach Evidence (optional)</label>
+<input type="file" name="attachment" accept=".png,.jpg,.jpeg,.pdf">
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+<br>
+<a href="/track_complaint"><button class="btn-outline">🔍 Track an Existing Complaint</button></a>
+
+</div>
+
+<script>
+const anon = document.getElementById("anonymous");
+const nameField = document.getElementById("nameField");
+function syncAnonymous(){
+    if(anon.checked){
+        nameField.style.display = "none";
+        nameField.querySelector("input").removeAttribute("required");
+    } else {
+        nameField.style.display = "block";
+        nameField.querySelector("input").setAttribute("required", "required");
+    }
+}
+anon.addEventListener("change", syncAnonymous);
+syncAnonymous();
+</script>
+
+</body>
+</html>
