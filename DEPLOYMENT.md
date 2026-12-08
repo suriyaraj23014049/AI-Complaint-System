@@ -90,10 +90,10 @@ The project folder is already a git repository with everything committed. Backup
 cd AI_Complaint_System
 # Hugging Face Space:
 git remote add space https://huggingface.co/spaces/<username>/<space-name>
-git push space master:main
+git push space main
 # or GitHub (for Render):
 git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin master
+git push -u origin main
 ```
 
 When git asks for a password, Hugging Face needs an **access token** (Settings → Access Tokens, with "write" permission), not your account password.
