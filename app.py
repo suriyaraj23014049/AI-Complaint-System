@@ -37,8 +37,11 @@ app.secret_key = config.get_secret_key()
 app.config.update(
     MAX_CONTENT_LENGTH=5 * 1024 * 1024,          # 5 MB upload limit
     SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+    # COOKIE_IFRAME=1 when the site is shown inside another site's frame (e.g. a Hugging Face Space page).
+    # Forms stay protected by the CSRF token either way.
+    SESSION_COOKIE_SAMESITE="None" if os.environ.get("COOKIE_IFRAME") == "1" else "Lax",
+    SESSION_COOKIE_PARTITIONED=os.environ.get("COOKIE_IFRAME") == "1",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1" or os.environ.get("COOKIE_IFRAME") == "1",
 )
 
 UPLOAD_FOLDER = config.UPLOAD_FOLDER
