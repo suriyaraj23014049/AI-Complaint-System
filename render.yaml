@@ -1,0 +1,18 @@
+# Render Blueprint: free web service running the AI lite mode
+services:
+  - type: web
+    name: ai-complaint-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-lite.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.6
+      - key: AI_LITE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"

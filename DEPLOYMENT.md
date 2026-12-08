@@ -38,9 +38,22 @@ Security built in: CSRF protection on every form, hashed passwords, a lockout af
 
 **Persistent storage is required.** SQLite and the AI Lab write files. Without a persistent disk mounted at `DATA_DIR`, every restart or redeploy goes back to the original data and new complaints are lost.
 
-**Memory:** the sentence-embedding model needs about **1–1.5 GB RAM**, and the first start takes about 30–60 seconds. 512 MB free tiers are too small.
+**Memory and AI modes:**
+* **Full AI** (`requirements.txt` / `Dockerfile`): sentence embeddings, about **1–1.5 GB RAM**.
+* **AI lite** (`requirements-lite.txt`, or `AI_LITE=1`): TF-IDF similarity instead of embeddings, small enough for **512 MB free plans**. The classifiers, all pages and all features are the same. The lite mode switches on automatically when `sentence-transformers` isn't installed.
 
-## 4. Option A: Hugging Face Spaces (free, easiest for an ML app)
+## FREE: Render free plan with AI lite (recommended for students)
+
+The repository contains `render.yaml`, so Render sets everything up by itself.
+
+1. Go to **render.com** → **Get Started** → **Sign up with GitHub**.
+2. When asked which repositories Render may access, allow **AI-Complaint-System**.
+3. In the Render dashboard: **New +** → **Blueprint** → pick **AI-Complaint-System** → **Apply**.
+4. Wait for **Live** (about 3–5 minutes). Your link is `https://ai-complaint-system.onrender.com`, or similar; it's shown at the top of the service page.
+
+Free plan limits: the site sleeps after 15 minutes with no visitors (the next visit takes about 1 minute to wake it), and complaints entered online are lost when it restarts or redeploys. Accounts and employees come from `company.db` in the repository, so they always come back. Every `git push` redeploys automatically.
+
+## 4. Option A: Hugging Face Spaces (Docker Spaces now need a PRO subscription)
 
 1. Create an account at huggingface.co, then go to **New Space**, choose **Docker**, then **Blank**, and set visibility to *Private* (you can make it public later).
 2. The Space reads its settings from the block at the top of `README.md` (already included):

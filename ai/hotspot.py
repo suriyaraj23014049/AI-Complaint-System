@@ -3,13 +3,11 @@ import config
 from datetime import datetime, timedelta
 from math import cos, sin, pi
 
-from sentence_transformers import util
-
-from ai.predict import embed_texts
+from ai.predict import similarity_matrix, SIMILARITY_THRESHOLD as _MODE_THRESHOLD
 from utils.notify import send_notification
 
 # ---- Tunable detection settings (be ready to explain these in your viva) ----
-SIMILARITY_THRESHOLD = 0.60   # how alike two complaints must be to be linked
+SIMILARITY_THRESHOLD = _MODE_THRESHOLD   # how alike two complaints must be to be linked (0.60 full AI, 0.40 lite)
 MIN_PEOPLE = 3                # how many DIFFERENT people must report the issue
 WINDOW_DAYS = 7               # only look at complaints from the last N days
 
@@ -84,8 +82,7 @@ def detect_hotspots(window_days=WINDOW_DAYS, threshold=SIMILARITY_THRESHOLD, min
     if n < min_people:
         return []
 
-    embeddings = embed_texts([i["complaint"] for i in items])
-    sims = util.cos_sim(embeddings, embeddings).tolist()
+    sims = similarity_matrix([i["complaint"] for i in items])
 
     # Union-find: link complaints in the same category that are similar enough
     parent = list(range(n))

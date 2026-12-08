@@ -1,0 +1,9 @@
+# Lightweight install for free hosting (512 MB RAM).
+# Without sentence-transformers/torch the app automatically uses TF-IDF similarity (AI lite mode).
+Flask==3.1.1
+Werkzeug==3.1.8
+pandas==3.0.5
+numpy==2.5.1
+scikit-learn==1.9.0
+joblib==1.5.3
+gunicorn==23.0.0 ; sys_platform != "win32"
