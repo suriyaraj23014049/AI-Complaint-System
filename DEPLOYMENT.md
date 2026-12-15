@@ -21,7 +21,7 @@ python -m unittest tests.test_app -v
 - [x] Old demo password `employee123` disabled
 - [x] Worker account `employee` (IT department)
 - [ ] **Add at least one employee for Maintenance, Finance and HR** in *Employee Management*. Until then, complaints in those departments wait as "Not Available". They are handed out automatically as soon as an employee for that department is added.
-- [ ] **Keep the repository private.** `company.db` contains complaint text and password hashes.
+- [x] Repository is public. `company.db` holds only sample complaints and salted (scrypt) password hashes, never plain passwords. Don't commit real user data, `.secret_key` or `notifications.log`.
 
 Account passwords can also be set from the command line: `python -m database.set_password <username>`
 
@@ -56,7 +56,7 @@ Free plan limits: the site sleeps after 15 minutes with no visitors (the next vi
 ## 4. Option A: Hugging Face Spaces (Docker Spaces now need a PRO subscription)
 
 1. Create an account at huggingface.co, then go to **New Space**, choose **Docker**, then **Blank**, and set visibility to *Private* (you can make it public later).
-2. The Space reads its settings from the block at the top of `README.md` (already included):
+2. The Space reads its settings from a block at the very top of `README.md`. Add this block before pushing to the Space:
    ```yaml
    ---
    title: AI Complaint System
@@ -64,7 +64,7 @@ Free plan limits: the site sleeps after 15 minutes with no visitors (the next vi
    app_port: 7860
    ---
    ```
-3. `README.md` already contains this block. Push the project to the Space with git (the repository is already prepared; see section 8).
+3. Push the project to the Space with git (see section 8).
 4. In **Settings → Variables and secrets**, add the secret `SECRET_KEY` and the variable `SESSION_COOKIE_SECURE` = `1`.
 5. Optional but recommended: **Settings → Persistent storage** (paid, about $5/month). It mounts at `/data`, which is already the app's `DATA_DIR`. Without it, data resets whenever the Space restarts.
 6. The build takes about 5–10 minutes. Your URL is `https://<username>-<space-name>.hf.space`.
