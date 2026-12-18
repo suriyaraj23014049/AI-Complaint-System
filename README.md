@@ -178,3 +178,7 @@ Online deployment (Render free plan, Docker and others) is explained in [DEPLOYM
 3. Flask documentation. https://flask.palletsprojects.com
 4. C. D. Manning, P. Raghavan and H. Schütze, *Introduction to Information Retrieval*, Cambridge University Press, 2008 (Naive Bayes, TF-IDF).
 5. OWASP Cheat Sheet Series: CSRF Prevention, Password Storage. https://cheatsheetseries.owasp.org
+
+## 14. License
+
+This project is released under the [MIT License](LICENSE).
